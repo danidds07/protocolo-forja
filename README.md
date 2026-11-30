@@ -1,11 +1,9 @@
 # Protocolo F.O.R.J.A. v2.0
-### Sistema de engenharia para planejar e construir qualquer aplicativo
-
 **Fundação → Ossatura → Realização → Julgamento → Ativação**
 
-Um conjunto de documentos que faz um agente de IA trabalhar como engenheiro sênior:
-que pensa antes de codar, quantifica antes de prometer, prevê a falha antes de encontrá-la,
-e só chama de pronto o que atravessou um portão objetivo.
+Montei este protocolo depois de ver agentes de IA saindo codando antes de entender o problema e chamando de pronto o que ainda não tinha sido testado. São 35 documentos em cinco fases; cada fase termina num portão objetivo, e o agente só avança quando passa por ele.
+
+Tem design doc com alternativas, requisitos com número, modelo de ameaças STRIDE, SLOs, ADRs e checklists de segurança e LGPD. É o método que sigo hoje para planejar projetos com Claude Code e Codex.
 
 ---
 
@@ -13,18 +11,18 @@ e só chama de pronto o que atravessou um portão objetivo.
 
 | v1 | v2 |
 |---|---|
-| Constituição + plano | **Design Doc obrigatório** — alternativas, trade-offs, modos de falha |
-| "Deve ser rápido" | **NFRs quantificados** — número e condição de medição |
+| Constituição + plano | **Design Doc obrigatório**: alternativas, trade-offs, modos de falha |
+| "Deve ser rápido" | **NFRs quantificados**: número e condição de medição |
 | Entidades e campos | **Invariantes e máquinas de estado explícitas** |
 | Checklist de segurança | **Modelo de ameaças STRIDE** feito na Fase F, antes do código |
 | Deploy no fim | **Esqueleto ambulante em produção na Fase O**, com CI desde o commit 1 |
-| — | **Definição de Preparado** além da Definição de Pronto |
-| — | **SLO, orçamento de erro e tabela de modos de falha** por dependência |
-| — | **Migrations em expansão/contração** e tratamento de concorrência |
-| — | **Runbook, resposta a incidente e post-mortem sem culpado** |
-| — | **Privacidade e LGPD** com inventário e direitos do titular |
-| — | **ADRs** — o histórico do raciocínio, para o projeto não andar em círculos |
-| — | **Pré-mortem** — escrever o fracasso antes de começar |
+| (não tinha) | **Definição de Preparado** além da Definição de Pronto |
+| (não tinha) | **SLO, orçamento de erro e tabela de modos de falha** por dependência |
+| (não tinha) | **Migrations em expansão/contração** e tratamento de concorrência |
+| (não tinha) | **Runbook, resposta a incidente e post-mortem sem culpado** |
+| (não tinha) | **Privacidade e LGPD** com inventário e direitos do titular |
+| (não tinha) | **ADRs**: o histórico do raciocínio, para o projeto não andar em círculos |
+| (não tinha) | **Pré-mortem**: escrever o fracasso antes de começar |
 
 ---
 
@@ -37,7 +35,7 @@ Copie a pasta inteira para a raiz do projeto novo.
 
 > Leia `PROTOCOLO.md` e siga o F.O.R.J.A. do início.
 > Quero construir: **[uma frase]**.
-> Comece pela Fase F — conduza a entrevista de descoberta.
+> Comece pela Fase F e conduza a entrevista de descoberta.
 
 ### 3. Ao retomar numa nova sessão
 
@@ -58,7 +56,7 @@ Copie a pasta inteira para a raiz do projeto novo.
 ## Mapa dos arquivos
 
 ```
-PROTOCOLO.md                     o cérebro — fases, portões, invariantes
+PROTOCOLO.md                     o cérebro: fases, portões, invariantes
 
 0-fundamentos/
   principios.md                  como decidir quando o protocolo não cobre
@@ -70,7 +68,7 @@ PROTOCOLO.md                     o cérebro — fases, portões, invariantes
   pre-mortem.md                  escreva o fracasso antes de começar
 
 2-arquitetura/
-  design-doc.md                  ★ o artefato central — nada de código antes dele
+  design-doc.md                  ★ o artefato central: nada de código antes dele
   adr.md                         modelo de registro de decisão cara de reverter
   adr/                           os ADRs do projeto, numerados (0001-…, 0002-…)
   pop/                           os POPs do projeto
@@ -80,7 +78,7 @@ PROTOCOLO.md                     o cérebro — fases, portões, invariantes
   pop.md                         procedimento operacional padrão
 
 3-seguranca/
-  threat-model.md                STRIDE por fronteira de confiança — feito na Fase F
+  threat-model.md                STRIDE por fronteira de confiança: feito na Fase F
   checklist.md                   auditoria adversarial + os 12 ataques
   privacidade-lgpd.md            inventário, minimização, direitos do titular
 
@@ -126,7 +124,7 @@ custa semanas.
 "Rápido" não é verificável. "p95 < 400ms com 50 mil registros" é.
 
 **3. Duas alternativas, no mínimo.**
-Se você só considerou uma, você não escolheu — aceitou. E não sabe o que abriu mão.
+Se você só considerou uma, você não escolheu: aceitou. E não sabe o que abriu mão.
 
 **4. Produção na semana 1, vazia.**
 O esqueleto ambulante transforma o deploy de evento assustador em rotina chata.
@@ -149,11 +147,11 @@ Cada fase termina em uma checagem objetiva. "Pronto, só falta" não existe.
 `progress.md` e `findings.md` são a memória.
 
 Não é burocracia: é o que permite retomar o projeto sem recomeçar, e o que impede
-alguém — provavelmente você, daqui a seis meses — de desfazer uma decisão e
+alguém (provavelmente você, daqui a seis meses) de desfazer uma decisão e
 reencontrar o problema que ela resolvia.
 
 ---
 
 ## Licença e autor
 
-Criado por [Daniel Augusto Silva](https://github.com/danidds07). Uso livre sob a [licença MIT](LICENSE).
+Feito por [Daniel Augusto Silva](https://github.com/danidds07). Uso livre sob a [licença MIT](LICENSE).
